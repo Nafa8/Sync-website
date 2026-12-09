@@ -8,10 +8,12 @@ export default function FloatingContactButton() {
     <Link
       id="floating-contact-widget"
       to="/contact"
-      className={`fixed bottom-6 z-50 bg-primary text-on-primary p-4 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all flex items-center justify-center gap-2 hover:bg-secondary hover:text-on-secondary ambient-shadow-md border border-outline-variant/20 ${lang === 'ar' ? 'left-6' : 'right-6'}`}
-      aria-label={t('طلب استشارة', 'Contact Us')}
+      className={`fixed bottom-6 z-30 btn-accent p-3.5 rounded-full shadow-lg border border-[#181D23]/15 flex items-center justify-center ${
+        lang === 'ar' ? 'left-6' : 'right-6'
+      }`}
+      aria-label={t('احجز استشارة مجانية', 'Book Free Consultation')}
     >
-      <span className="material-symbols-outlined text-3xl">chat</span>
+      <span className="material-symbols-outlined text-[26px]">chat</span>
     </Link>
   );
 }

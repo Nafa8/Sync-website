@@ -1,189 +1,379 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import ConsultationBanner from '../components/ConsultationBanner';
-import IMAGES from '../data/images';
 import BusinessGrowthChart from '../components/BusinessGrowthChart';
+import WorkflowConnector from '../components/WorkflowConnector';
+import useScrollReveal from '../hooks/useScrollReveal';
+import IMAGES from '../data/images';
 
 export default function HomePage() {
-  const { t, alignClass, dirArrow } = useLanguage();
+  const { lang, t, alignClass, dirArrow } = useLanguage();
+  const pageRef = useRef(null);
+
+  useScrollReveal(pageRef, [lang]);
+
+  const valueProps = [
+    {
+      icon: 'payments',
+      titleAr: 'بدون اشتراكات شهرية لكل مستخدم',
+      titleEn: 'Zero Per-User License Fees',
+      subAr: 'ERPNext مفتوح المصدر',
+      subEn: 'Open-Source ERPNext',
+    },
+    {
+      icon: 'dns',
+      titleAr: 'ملكية كاملة لبياناتك',
+      titleEn: '100% Data Sovereignty',
+      subAr: 'استضافة خاصة / Docker',
+      subEn: 'Self-hosted / Docker',
+    },
+    {
+      icon: 'hub',
+      titleAr: 'الأنظمة والشبكات تحت سقف واحد',
+      titleEn: 'Software + Network Under One Roof',
+      subAr: 'ERPNext + Cisco / FortiGate',
+      subEn: 'ERPNext + Cisco / FortiGate',
+    },
+    {
+      icon: 'support_agent',
+      titleAr: 'دعم فني محلي في طرابلس',
+      titleEn: 'Local Tripoli Support',
+      subAr: 'الأحد – الخميس، 9:00 – 17:00',
+      subEn: 'Sun–Thu, 9:00–17:00',
+    },
+  ];
+
+  const deployments = [
+    {
+      nameAr: 'شركة أم للعمارة والبناء',
+      nameEn: 'AAM for Architecture and Construction',
+      logo: IMAGES.clientAam,
+      logoAltAr: 'شعار شركة أم للعمارة والبناء',
+      logoAltEn: 'AAM for Architecture and Construction logo',
+      scopeTags: ['ERPNext', 'Network Infrastructure'],
+      scopeLabelAr: 'تخصيص ERPNext والبنية الشبكية',
+      scopeLabelEn: 'ERPNext Implementation & Network Infrastructure',
+      impactAr:
+        'توحيد تتبع المشاريع والمشتريات والحسابات في نظام واحد مع ربط شبكي آمن بين فرق المكتب والمواقع.',
+      impactEn:
+        'Unified project tracking, procurement, and accounting in a single system with secure network connectivity across office and site teams.',
+    },
+    {
+      nameAr: 'كافي Z',
+      nameEn: 'CAFE Z',
+      logo: IMAGES.clientCafeZ,
+      logoAltAr: 'شعار كافي Z',
+      logoAltEn: 'CAFE Z logo',
+      scopeTags: ['ERPNext', 'Network Infrastructure'],
+      scopeLabelAr: 'نظام المبيعات والمخزون واستقرار الشبكة',
+      scopeLabelEn: 'POS, Inventory ERPNext & Network Stability',
+      impactAr:
+        'ربط نقاط البيع والمخزون والمشتريات اليومية في لوحة واحدة مدعومة بشبكة محلية مستقرة ومحمية لسرعة الخدمة.',
+      impactEn:
+        'Connected daily point-of-sale, inventory, and supplier purchasing in one system backed by a reliable, protected local network.',
+    },
+  ];
 
   return (
-    <>
+    <div ref={pageRef}>
       {/* Hero Section */}
-      <main className="flex-grow pb-16 lg:pb-24 px-margin-mobile md:px-margin-desktop max-w-[1600px] mx-auto w-full pt-4 lg:pt-10 relative">
-        {/* Background decorative gradient blobs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-          <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-secondary-container/20 blur-[120px] rounded-full"></div>
-          <div className="absolute top-[30%] -right-[10%] w-[45%] h-[45%] bg-primary-fixed-dim/15 blur-[100px] rounded-full"></div>
-        </div>
-
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 w-full">
-          {/* Text Column */}
-          <div className={`flex-[1.15] z-10 flex flex-col gap-6 items-start ${alignClass('text-right', 'text-left')}`}>
-            <div className="hero-fade-in-up delay-1 inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full w-fit">
-              <span className="material-symbols-outlined text-sm">hub</span>
-              <span className="text-label-md font-bold">{t('شريك استراتيجي', 'Strategic Partner')}</span>
+      <main className="pb-14 lg:pb-20 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-4 lg:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12 w-full">
+          {/* Left/Start Text Column */}
+          <div className={`lg:col-span-7 flex flex-col gap-6 items-start ${alignClass('text-right', 'text-left')}`}>
+            <div className="hero-fade-in-up delay-1 inline-flex items-center gap-2 bg-[#DFE334] text-[#181D23] px-3.5 py-1.5 rounded-full w-fit">
+              <span className="material-symbols-outlined text-[16px]">hub</span>
+              <span className="text-xs font-bold">
+                {t('أنظمة ERPNext والشبكات في ليبيا', 'ERPNext & Networks in Libya')}
+              </span>
             </div>
-            
-            <h1 className="hero-fade-in-up delay-2 text-headline-lg-mobile md:text-[48px] lg:text-[58px] xl:text-[66px] text-primary leading-[1.12] font-bold tracking-tight">
+
+            <h1 className="hero-fade-in-up delay-2 font-headline text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] text-[var(--text-primary)] leading-[1.16] font-bold">
               {t(
-                <>
-                  شريكك الاستراتيجي{' '}
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-secondary to-secondary-fixed-dim">
-                    لإدارة رقمية متكاملة
-                  </span>.
-                </>,
-                <>
-                  Your Strategic Partner for{' '}
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-secondary to-secondary-fixed-dim">
-                    Integrated Digital Management
-                  </span>.
-                </>
+                'كل شيء يخدم في مكان واحد. اترك فوضى الجداول خلفك.',
+                'Leave messy spreadsheets behind. Run your whole business in one system.'
               )}
             </h1>
-            
-            <p className="hero-fade-in-up delay-3 text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+
+            <p className="hero-fade-in-up delay-3 text-body-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
               {t(
-                'سينك (Sync) هي شريكك الاستراتيجي المتكامل لتسيير وإدارة العمليات الرقمية. نؤمن بأن استقرار ونمو المشاريع والمؤسسات المتوسطة والكبيرة يعتمد بشكل أساسي على تكامل أنظمتها، واستقرار شبكاتها، وتأمين بنيتها التحتية ضد المخاطر السيبرانية.',
-                'Sync is your comprehensive strategic partner for managing digital operations. We believe that the stability and growth of medium and large enterprises fundamentally depends on the integration of their systems, the stability of their networks, and securing their infrastructure against cyber threats.'
+                'تصمّم سينك أنظمة ERPNext مخصصة، وشبكات آمنة ومستقرة، وسير عمل رقمي واضح للشركات النامية في ليبيا — لتبقى عملياتك منظمة وآمنة وتحت ملكيتك الكاملة.',
+                'Sync builds customized ERPNext systems, reliable Cisco & FortiGate networks, and clear digital workflows for growing businesses in Libya—so your operations stay organized, secure, and fully yours.'
               )}
             </p>
-            
-            <div className="hero-fade-in-up delay-4 flex flex-wrap gap-4 mt-2">
-              <Link to="/contact" className="bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary px-8 py-4 rounded-full text-label-md btn-hover flex items-center gap-2 shadow-sm hover:shadow-md transition-shadow">
-                <span>{t('ابدأ التحول الرقمي', 'Start Digital Transformation')}</span>
-                <span className="material-symbols-outlined">arrow_outward</span>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="hero-fade-in-up delay-4 flex flex-wrap gap-3.5 pt-1">
+              <Link
+                to="/contact"
+                className="btn-accent px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span>{t('احجز استشارة مجانية لتنظيم سير العمل', 'Book a Free Workflow Consultation')}</span>
+                <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
               </Link>
-              <Link to="/about" className="bg-surface text-primary border border-outline-variant px-8 py-4 rounded-full text-label-md btn-hover flex items-center gap-2 hover:bg-surface-container-low transition-colors">
-                <span>{t('تعرف علينا', 'About Us')}</span>
+              <Link
+                to="/capabilities"
+                className="btn-secondary px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span>{t('استكشف الحلول', 'Explore Solutions')}</span>
+                <span className="material-symbols-outlined text-[18px]">{dirArrow()}</span>
               </Link>
             </div>
-            
-            {/* Trust Metrics */}
-            <div className="hero-fade-in-up delay-5 flex flex-wrap gap-8 mt-6 pt-6 border-t border-outline-variant/30 w-full">
-              <div className="flex-1 min-w-[120px]">
-                <div className="text-[32px] md:text-[38px] text-primary font-bold tracking-tight">99.9%</div>
-                <div className="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{t('استقرار الأنظمة', 'System Uptime')}</div>
-              </div>
-              <div className="flex-1 min-w-[120px]">
-                <div className="text-[32px] md:text-[38px] text-primary font-bold tracking-tight">24/7</div>
-                <div className="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{t('دعم فني', 'Technical Support')}</div>
-              </div>
-              <div className="flex-1 min-w-[120px]">
-                <div className="text-[32px] md:text-[38px] text-primary font-bold tracking-tight">100+</div>
-                <div className="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{t('ربط رقمي', 'Integrations')}</div>
-              </div>
-            </div>
+
+            {/* Chaos-to-Sync Inline SVG Workflow Connector */}
+            <WorkflowConnector />
           </div>
 
-          {/* 3D Animated Chart Column */}
-          <div className="flex-grow lg:flex-[0.9] w-full z-10 relative hero-fade-in-up delay-6 flex justify-center lg:justify-end">
+          {/* Right/End Visual Column: Hero ERP Dashboard + Fixed Growth Chart */}
+          <div className="lg:col-span-5 flex flex-col gap-5 hero-fade-in-up delay-5">
+            <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <img
+                src={IMAGES.heroDashboard}
+                alt={t(
+                  'لوحة تحكم نظام ERPNext لإدارة المبيعات والحسابات والمخزون من سينك',
+                  'Sync customized ERPNext dashboard displaying sales, active accounts, and operations metrics'
+                )}
+                className="w-full h-56 sm:h-64 lg:h-[260px] object-cover block"
+              />
+            </div>
+
             <BusinessGrowthChart />
           </div>
         </div>
+
+        {/* 4-Item Value Prop Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[var(--border-subtle)]">
+          {valueProps.map((prop, idx) => (
+            <div
+              key={prop.icon}
+              style={{ '--stagger': idx }}
+              className="reveal-item architect-card bg-[var(--bg-surface)] rounded-2xl p-5 flex items-start gap-3.5"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#DFE334] text-[#181D23] flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]">{prop.icon}</span>
+              </div>
+              <div className={alignClass('text-right', 'text-left')}>
+                <h2 className="font-headline text-sm font-bold text-[var(--text-primary)] leading-snug">
+                  {t(prop.titleAr, prop.titleEn)}
+                </h2>
+                <p className="font-mono text-xs text-[var(--text-secondary)] mt-1">
+                  {t(prop.subAr, prop.subEn)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </main>
 
-      {/* Client Logos */}
-      <section className="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-y border-outline-variant/10 overflow-hidden">
-        <div className="max-w-[1440px] mx-auto text-center">
-          <h2 className="text-label-md text-on-surface-variant mb-6 uppercase tracking-wider">{t('شركاء النجاح', 'Trusted By')}</h2>
-          <div dir="ltr">
-            <div className="flex flex-wrap justify-center gap-6 md:gap-12 items-center opacity-60 grayscale mix-blend-multiply">
-              {IMAGES.clients.map((url, idx) => (
-                <img key={idx} alt={`Client Logo ${idx + 1}`} className="h-10 md:h-12 object-contain" src={url} />
-              ))}
-            </div>
+      {/* Selected Client Deployments (Replaces duplicated client logo marquee) */}
+      <section className="py-16 px-margin-mobile md:px-margin-desktop bg-[var(--bg-surface)] border-y border-[var(--border-subtle)]">
+        <div className="max-w-[1440px] mx-auto">
+          <div className={`mb-10 ${alignClass('text-right', 'text-left')}`}>
+            <span className="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#DFE334] text-[#181D23] font-semibold">
+              {t('تطبيقات فعلية', 'Client Work')}
+            </span>
+            <h2 className="font-headline text-headline-lg text-[var(--text-primary)] font-bold mt-4">
+              {t('نماذج من أعمالنا', 'Selected Client Deployments')}
+            </h2>
+            <p className="text-body-md text-[var(--text-secondary)] mt-2 max-w-2xl">
+              {t(
+                'أنظمة وبنى شبكية تم تنفيذها لشركات ومشاريع محلية لتنظيم العمل اليومي وربط الأقسام.',
+                'Practical ERPNext and network deployments built for local businesses to streamline daily operations.'
+              )}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {deployments.map((client, idx) => (
+              <article
+                key={client.nameEn}
+                style={{ '--stagger': idx }}
+                className={`reveal-item architect-card bg-[var(--bg-primary)] rounded-2xl p-6 md:p-8 flex flex-col gap-5 ${alignClass('text-right', 'text-left')}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-xl bg-white border border-[var(--border-subtle)] p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                      <img
+                        src={client.logo}
+                        alt={t(client.logoAltAr, client.logoAltEn)}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-headline text-lg font-bold text-[var(--text-primary)]">
+                        {t(client.nameAr, client.nameEn)}
+                      </h3>
+                      <p className="text-xs text-[var(--text-secondary)] mt-1">
+                        {t(client.scopeLabelAr, client.scopeLabelEn)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    {t('نطاق العمل:', 'Scope:')}
+                  </span>
+                  {client.scopeTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div>
+                  <span className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
+                    {t('الأثر التشغيلي', 'Business Impact')}
+                  </span>
+                  <p className="text-body-md text-[var(--text-primary)] leading-relaxed">
+                    {t(client.impactAr, client.impactEn)}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Capabilities Section (Bento Grid) */}
-      <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-highest/20" id="capabilities-section">
+      {/* Capabilities Bento Grid */}
+      <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-[var(--bg-primary)]" id="capabilities-section">
         <div className="max-w-[1440px] mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-headline-lg text-primary mb-4 font-bold">{t('حلولنا الاستراتيجية', 'Core Capabilities')}</h2>
-            <p className="text-body-md text-on-surface-variant max-w-2xl mx-auto">{t('نصمم ونبني منظومات تقنية متكاملة لربط مفاصل شركتك وتأمينها بكفاءة.', 'We design and build integrated technical ecosystems to connect and secure your enterprise operations.')}</p>
+          <div className="text-center mb-14">
+            <h2 className="font-headline text-headline-lg text-[var(--text-primary)] mb-3 font-bold">
+              {t('حلول عملية مصممة لطريقة عملك', 'Practical Solutions Built Around Your Business')}
+            </h2>
+            <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+              {t(
+                'نجمع بين تخصيص البرمجيات، واستقرار الشبكات، وتنظيم خطوات العمل اليومية تحت سقف واحد.',
+                'We bring software customization, dependable networking, and everyday workflow clarity together under one roof.'
+              )}
+            </p>
           </div>
 
-          <div className="flex flex-col gap-gutter">
+          <div className="flex flex-col gap-6">
             {/* ERPNext Card */}
-            <div className={`w-full bg-surface rounded-3xl p-8 md:p-14 flex flex-col md:flex-row items-center gap-14 ambient-shadow-sm border border-outline-variant/15 group hover:ambient-shadow-md transition-shadow relative overflow-hidden card-lift ${alignClass('text-right', 'text-left')}`}>
-              <div className="absolute top-0 right-0 w-96 h-96 bg-secondary-container/10 rounded-bl-full -z-0"></div>
-              <div className="flex-1 z-10 relative">
-                <div className="w-14 h-14 bg-primary text-on-primary rounded-2xl flex items-center justify-center mb-6">
+            <div
+              style={{ '--stagger': 0 }}
+              className={`reveal-item architect-card w-full bg-[var(--bg-surface)] rounded-3xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 ${alignClass('text-right', 'text-left')}`}
+            >
+              <div className="lg:col-span-6">
+                <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center mb-5">
                   <span className="material-symbols-outlined text-2xl">account_tree</span>
                 </div>
-                <h3 className="text-headline-lg text-primary mb-4 font-bold">{t('تخصيص نظام ERPNext', 'ERPNext Customization')}</h3>
-                <p className="text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                <h3 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--text-primary)] mb-3 font-bold">
+                  {t('تخصيص نظام ERPNext', 'ERPNext Customization')}
+                </h3>
+                <p className="text-body-md text-[var(--text-secondary)] mb-6 leading-relaxed">
                   {t(
-                    'نبني لك نظام تخطيط موارد مخصص بالكامل ERPNext يتطابق مع آليات عملك، ويسهل إدارة المبيعات، الحسابات، الموارد البشرية، والمستودعات في شاشة واحدة.',
-                    'We build a fully customized ERPNext resource planning system that matches your workflows, streamlining sales, accounting, HR, and inventory management in one interface.'
+                    'نبني لك نظام ERPNext مخصصًا يتطابق مع آليات عملك، ليربط المبيعات والحسابات والموارد البشرية والمستودعات في شاشة واحدة — بدون رسوم شهرية لكل مستخدم.',
+                    'We tailor open-source ERPNext to fit how your team actually works—connecting sales, accounting, HR, and inventory in one place with zero per-user license fees.'
                   )}
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  {['Frappe', 'Python', 'MariaDB'].map((tech) => (
-                    <span key={tech} className="px-4 py-2 bg-surface-container-high rounded-lg text-label-md text-primary font-mono border border-outline-variant/30">{tech}</span>
+                <div className="flex flex-wrap gap-2.5">
+                  {['Python / Frappe', 'MariaDB', 'Docker'].map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3.5 py-1.5 bg-[var(--bg-primary)] rounded-lg text-xs text-[var(--text-primary)] font-mono border border-[var(--border-subtle)]"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
-              <div className="flex-1 w-full z-10 relative h-64 md:h-80 rounded-2xl overflow-hidden bg-surface-container flex items-center justify-center border border-outline-variant/30">
-                <img alt="ERPNext mockup interfaces" className="w-full h-full object-cover" src={IMAGES.erpnextMockup} />
+              <div className="lg:col-span-6 w-full">
+                <img
+                  alt={t('واجهة نظام ERPNext المخصص عبر الأجهزة', 'Customized ERPNext interface mockup across laptop, monitor, and phone')}
+                  className="w-full h-64 md:h-80 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+                  src={IMAGES.erpnextMockup}
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-2">
-              {/* Networks Card */}
-              <div className={`bg-inverse-surface text-inverse-on-surface rounded-3xl p-8 flex flex-col justify-between ambient-shadow-sm group hover:ambient-shadow-md transition-shadow relative overflow-hidden ${alignClass('text-right', 'text-left')}`}>
-                <div className="absolute bottom-0 right-0 w-full h-1/2 bg-gradient-to-t from-black/40 to-transparent z-0"></div>
-                <div className="z-10 relative">
-                  <div className="w-14 h-14 bg-surface-tint text-on-primary rounded-2xl flex items-center justify-center mb-6">
+            {/* 2-Column Bento Row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Network Engineering & Security Dark Card */}
+              <div
+                style={{ '--stagger': 1 }}
+                className={`reveal-item architect-card bg-[var(--bg-dark-card)] text-[var(--text-on-dark-card)] rounded-3xl p-6 md:p-8 flex flex-col justify-between gap-6 ${alignClass('text-right', 'text-left')}`}
+              >
+                <div>
+                  <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center mb-5">
                     <span className="material-symbols-outlined text-2xl">router</span>
                   </div>
-                  <h3 className="text-headline-md text-on-primary mb-3 font-bold">{t('الشبكات والأمن', 'Networks & Security')}</h3>
-                  <p className="text-body-md text-primary-fixed-dim mb-6 leading-relaxed">
+                  <h3 className="font-headline text-headline-md text-[var(--text-on-dark-card)] mb-3 font-bold">
+                    {t('هندسة الشبكات والأمن السيبراني', 'Network Engineering & Security')}
+                  </h3>
+                  <p className="text-body-md text-[var(--text-on-dark-card-secondary)] mb-5 leading-relaxed">
                     {t(
-                      'نضمن استقرار اتصالات شركتك، ونبني شبكات داخلية معقدة ومحمية بـجدران حماية متقدمة، لضمان استقرار العمليات وحفظ سرية المعلومات.',
-                      'We ensure your company\'s connectivity stability and build complex internal networks protected by advanced firewalls, guaranteeing operational stability and information confidentiality.'
+                      'نؤسس شبكات داخلية مستقرة باستخدام أجهزة Cisco ونحميها بجدران حماية FortiGate واتصالات VPN مشفرة لضمان استمرار عملك وأمان بياناتك.',
+                      'We engineer stable office and multi-branch networks with Cisco hardware and FortiGate firewalls so your systems stay fast, reachable, and protected.'
                     )}
                   </p>
+                  <div className="flex flex-wrap gap-2">
+                    {['Cisco', 'FortiGate', 'IPsec VPN'].map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-md font-mono text-xs bg-[#DFE334] text-[#181D23] font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="z-10 relative mt-auto pt-8">
-                  <img alt="Enterprise router and firewalls" className="w-full h-32 object-cover rounded-xl border border-surface-tint/50" src={IMAGES.networkFirewall} />
-                </div>
+                <img
+                  alt={t('وحدة شبكة احترافية وكابلات منظمة لحماية البيانات', 'Managed network switch and structured cabling rack by Sync')}
+                  className="w-full h-48 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+                  src={IMAGES.capabilityNetworkSecurity}
+                />
               </div>
 
-              {/* Business Alignment Card */}
-              <div className={`bg-surface rounded-3xl p-8 flex flex-col justify-between ambient-shadow-sm border border-outline-variant/15 group hover:ambient-shadow-md transition-shadow card-lift ${alignClass('text-right', 'text-left')}`}>
+              {/* Business Alignment & Workflow Digitization Card */}
+              <div
+                style={{ '--stagger': 2 }}
+                className={`reveal-item architect-card bg-[var(--bg-surface)] rounded-3xl p-6 md:p-8 flex flex-col justify-between gap-6 ${alignClass('text-right', 'text-left')}`}
+              >
                 <div>
-                  <div className="w-14 h-14 bg-surface-container-high text-on-surface rounded-2xl flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 bg-[var(--text-primary)] text-[var(--bg-primary)] rounded-2xl flex items-center justify-center mb-5">
                     <span className="material-symbols-outlined text-2xl">architecture</span>
                   </div>
-                  <h3 className="text-headline-md text-primary mb-3 font-bold">{t('تسيير ومواءمة الأعمال', 'Business Alignment')}</h3>
-                  <p className="text-body-md text-on-surface-variant leading-relaxed">
+                  <h3 className="font-headline text-headline-md text-[var(--text-primary)] mb-3 font-bold">
+                    {t('تسيير ومواءمة الأعمال والرقمنة', 'Business Alignment & Workflow Digitization')}
+                  </h3>
+                  <p className="text-body-md text-[var(--text-secondary)] mb-5 leading-relaxed">
                     {t(
-                      'لا نقوم بتنصيب البرامج فحسب، بل نقوم بمواءمة آليات العمل والسياسات الداخلية لشركتك لتتكامل مع التحول الرقمي وتضمن تحقيق أعلى أداء للموظفين.',
-                      'We don\'t just install software — we align your workflows and internal policies with digital transformation to ensure maximum employee performance.'
+                      'لا نكتفي بتثبيت البرنامج؛ نراجع معك دورة المستندات والموافقات اليومية ونعيد ترتيبها رقميًا حتى يفهمها فريقك ويستخدمها بسهولة من اليوم الأول.',
+                      'We do not just install software—we review your daily approvals, invoices, and handoffs and turn them into clear digital steps your team actually uses.'
                     )}
                   </p>
-                </div>
-                <div className="mt-8 flex items-center gap-2 text-primary text-label-md cursor-pointer group-hover:gap-4 transition-all w-fit">
-                  <Link to="/capabilities" className="flex items-center gap-2">
-                    <span>{t('اكتشف المزيد', 'Discover More')}</span>
-                    <span className="material-symbols-outlined text-sm">{dirArrow()}</span>
+                  <Link
+                    to="/capabilities"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)] hover:underline"
+                  >
+                    <span>{t('استكشف كافة الحلول والركائز', 'Explore all solutions & pillars')}</span>
+                    <span className="material-symbols-outlined text-[18px]">{dirArrow()}</span>
                   </Link>
                 </div>
+                <img
+                  alt={t('جهاز لوحي يعرض مخطط سير عمل رقمي مترابط', 'Tablet on a clean desk displaying a 5-node digital workflow diagram')}
+                  className="w-full h-48 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+                  src={IMAGES.capabilityWorkflowDesk}
+                />
               </div>
             </div>
 
-            {/* CTA Banner */}
-            <div className={`mt-4 ${alignClass('text-right', 'text-left')}`}>
+            {/* Consultation Banner */}
+            <div style={{ '--stagger': 3 }} className="reveal-item mt-2">
               <ConsultationBanner
-                titleAr="جاهز لتطوير وتأمين مؤسستك؟"
-                titleEn="Ready to Develop and Secure Your Organization?"
-                textAr="تواصل مع فريق الاستشاريين لدينا الآن لبناء خطتك المخصصة."
-                textEn="Connect with our consulting team now to build your custom plan."
-                ctaAr="تواصل معنا الآن"
-                ctaEn="Contact Us Now"
+                titleAr="جاهز لتنظيم عمل شركتك في نظام واحد؟"
+                titleEn="Ready to Bring Your Operations Into One System?"
+                textAr="احجز جلسة مجانية لمراجعة طريقة عملك الحالية واقتراح أنسب خطة تنفيذ لفريقك."
+                textEn="Book a free session to review your current workflows and map out a clear rollout plan for your team."
+                ctaAr="احجز استشارة مجانية"
+                ctaEn="Book a Free Consultation"
               />
             </div>
           </div>
@@ -191,66 +381,129 @@ export default function HomePage() {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface w-full">
+      <section className="py-16 px-margin-mobile md:px-margin-desktop bg-[var(--bg-surface)] border-y border-[var(--border-subtle)] w-full">
         <div className="max-w-[1440px] mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-headline-lg text-primary mb-4 font-bold">{t('بيئة العمل والتقنيات', 'Technologies')}</h2>
-            <p className="text-body-md text-on-surface-variant max-w-2xl mx-auto">{t('نعتمد على بيئات برمجية وأمنية معتمدة عالميًا لضمان قوة واستقرار الحلول.', 'We rely on globally certified software and security environments to ensure robust and stable solutions.')}</p>
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-headline-lg text-[var(--text-primary)] mb-3 font-bold">
+              {t('التقنيات التي نعتمد عليها', 'Core Technology Stack')}
+            </h2>
+            <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+              {t(
+                'منظومة تقنية مفتوحة وموثوقة تمنحك السرعة والأمان دون قيود احتكارية.',
+                'Proven open-source and enterprise technologies chosen for reliability, security, and full ownership.'
+              )}
+            </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
-              { icon: 'code_blocks', name: 'Frappe Framework' },
-              { icon: 'enterprise', name: 'ERPNext System' },
-              { icon: 'router', name: 'Cisco Solutions' },
-              { icon: 'security', name: 'Fortigate Firewall' },
-              { icon: 'terminal', name: 'Python Programming' },
-              { icon: 'view_in_ar', name: 'Docker Containers' },
+              { icon: 'code_blocks', name: 'Frappe Framework', tag: 'Python' },
+              { icon: 'enterprise', name: 'ERPNext System', tag: 'Open Source' },
+              { icon: 'router', name: 'Cisco Networking', tag: 'VLAN / Routing' },
+              { icon: 'security', name: 'FortiGate Firewall', tag: 'Perimeter' },
+              { icon: 'storage', name: 'MariaDB', tag: 'Database' },
+              { icon: 'view_in_ar', name: 'Docker', tag: 'Self-Hosted' },
             ].map((tech, i) => (
-              <div key={i} className="flex flex-col items-center gap-4 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary hover:bg-secondary/10 transition-colors duration-200">
-                  {tech.img ? (
-                    <img alt={`${tech.name} Logo`} className="w-10 h-10 object-contain" src={tech.img} />
-                  ) : (
-                    <span className="material-symbols-outlined text-3xl">{tech.icon}</span>
-                  )}
+              <div
+                key={tech.name}
+                style={{ '--stagger': i }}
+                className="reveal-item architect-card bg-[var(--bg-primary)] rounded-2xl p-5 flex flex-col items-center gap-3 text-center"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-primary)]">
+                  <span className="material-symbols-outlined text-2xl">{tech.icon}</span>
                 </div>
-                <span className="text-label-md text-on-surface font-semibold">{tech.name}</span>
+                <span className="text-sm font-semibold text-[var(--text-primary)]">{tech.name}</span>
+                <span className="font-mono text-[11px] text-[var(--text-secondary)]">{tech.tag}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Work Process Section */}
-      <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low w-full">
+      {/* Work Process Preview */}
+      <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-[var(--bg-primary)] w-full">
         <div className="max-w-[1440px] mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-headline-lg text-primary mb-4 font-bold">{t('منهجية العمل', 'Core Process')}</h2>
-            <p className="text-body-md text-on-surface-variant max-w-2xl mx-auto">{t('خطوات مدروسة تضمن نجاح عملية التحول الرقمي وحماية مؤسستك.', 'Carefully planned steps that ensure the success of digital transformation and the protection of your organization.')}</p>
+          <div className="text-center mb-14">
+            <h2 className="font-headline text-headline-lg text-[var(--text-primary)] mb-3 font-bold">
+              {t('كيف ننتقل معك من الفوضى إلى التزامن', 'How We Take You From Chaos to Sync')}
+            </h2>
+            <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+              {t(
+                'ثلاث مراحل واضحة تضمن انتقال فريقك بسلاسة دون تعطيل العمل اليومي.',
+                'Three clear phases designed to move your team smoothly without interrupting daily operations.'
+              )}
+            </p>
           </div>
 
-          <div className={`grid grid-cols-1 md:grid-cols-3 gap-gutter ${alignClass('text-right', 'text-left')}`}>
+          <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 ${alignClass('text-right', 'text-left')}`}>
             {[
-              { num: '01', titleAr: 'التحليل والتقييم', titleEn: 'Analysis & Assessment', textAr: 'ندرس بنية الأنظمة والشبكات الحالية لشركتك، ونحدد الفجوات الأمنية ومواطن عدم الكفاءة.', textEn: "We study your company's current systems and network architecture, identifying security gaps and inefficiencies.", highlight: false },
-              { num: '02', titleAr: 'التنفيذ والربط', titleEn: 'Implementation & Integration', textAr: 'نقوم بتخصيص ERPNext، وإعداد الشبكات وتجربة جدران الحماية للتأكد من استقرارية الحلول.', textEn: 'We customize ERPNext, configure networks, and test firewalls to ensure solution stability.', highlight: false },
-              { num: '03', titleAr: 'الدعم الفني المستدام', titleEn: 'Continuous Care', textAr: 'نوفر حماية ومراقبة مستمرة للشبكات، ودعم فني دوري لتحديث البرمجيات ومجابهة الثغرات الرقمية أولاً بأول.', textEn: 'We provide continuous network protection and monitoring, with periodic technical support to update software and address vulnerabilities proactively.', highlight: true },
-            ].map((phase) => (
-              <div key={phase.num} className={`p-8 rounded-3xl flex flex-col gap-4 ${phase.highlight ? 'bg-primary text-on-primary ambient-shadow-md' : 'bg-surface border border-outline-variant/20 ambient-shadow-sm'}`}>
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${phase.highlight ? 'bg-on-primary/10 text-on-primary' : 'bg-primary/5 text-primary'}`}>{phase.num}</div>
-                <h3 className={`text-headline-md font-bold ${phase.highlight ? '' : 'text-primary'}`}>{t(phase.titleAr, phase.titleEn)}</h3>
-                <p className={`text-body-md leading-relaxed ${phase.highlight ? 'opacity-90' : 'text-on-surface-variant'}`}>{t(phase.textAr, phase.textEn)}</p>
+              {
+                num: '01',
+                titleAr: 'التحليل والتقييم',
+                titleEn: 'Analysis & Assessment',
+                textAr: 'نفهم دورة عملك الحالية، والملفات أو الجداول التي تستخدمها، وحالة الشبكة والأمان.',
+                textEn: 'We map your current workflows, spreadsheets, and network setup to spot gaps and bottlenecks.',
+                highlight: false,
+              },
+              {
+                num: '02',
+                titleAr: 'التنفيذ والربط',
+                titleEn: 'Implementation & Integration',
+                textAr: 'نخصّص ERPNext على خادمك الخاص، ونجهّز الشبكة وجدار الحماية، وندرّب الموظفين.',
+                textEn: 'We tailor ERPNext on your infrastructure, configure Cisco & FortiGate security, and train your staff.',
+                highlight: false,
+              },
+              {
+                num: '03',
+                titleAr: 'الدعم الفني المستدام',
+                titleEn: 'Continuous Support',
+                textAr: 'نبقى بجانبك بدعم فني محلي في طرابلس، ونسخ احتياطية آلية، ومراقبة مستمرة للاستقرار.',
+                textEn: 'Ongoing local support in Tripoli, automated backups, and proactive monitoring as your business grows.',
+                highlight: true,
+              },
+            ].map((phase, idx) => (
+              <div
+                key={phase.num}
+                style={{ '--stagger': idx }}
+                className={`reveal-item p-7 rounded-3xl flex flex-col gap-4 border ${
+                  phase.highlight
+                    ? 'bg-[var(--bg-dark-card)] text-[var(--text-on-dark-card)] border-[var(--border-subtle)]'
+                    : 'architect-card bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                }`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-full flex items-center justify-center font-mono font-bold text-sm ${
+                    phase.highlight
+                      ? 'bg-[#DFE334] text-[#181D23]'
+                      : 'bg-[var(--bg-primary)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                  }`}
+                >
+                  {phase.num}
+                </div>
+                <h3 className="font-headline text-headline-md font-bold">
+                  {t(phase.titleAr, phase.titleEn)}
+                </h3>
+                <p
+                  className={`text-body-md leading-relaxed ${
+                    phase.highlight ? 'text-[var(--text-on-dark-card-secondary)]' : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  {t(phase.textAr, phase.textEn)}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <Link to="/process" className="inline-flex items-center gap-2 text-secondary hover:text-primary text-label-md font-semibold">
-              <span>{t('تفاصيل العملية بالكامل', 'Full Process Details')}</span>
-              <span className="material-symbols-outlined">{dirArrow()}</span>
+          <div className="text-center mt-10">
+            <Link
+              to="/process"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)] hover:underline"
+            >
+              <span>{t('عرض تفاصيل آلية العمل بالكامل', 'See full process details')}</span>
+              <span className="material-symbols-outlined text-[18px]">{dirArrow()}</span>
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

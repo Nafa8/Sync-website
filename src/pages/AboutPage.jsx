@@ -1,90 +1,171 @@
+import { useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import ConsultationBanner from '../components/ConsultationBanner';
+import useScrollReveal from '../hooks/useScrollReveal';
 import IMAGES from '../data/images';
 
 export default function AboutPage() {
-  const { t, alignClass } = useLanguage();
+  const { lang, t, alignClass } = useLanguage();
+  const pageRef = useRef(null);
+
+  useScrollReveal(pageRef, [lang]);
 
   return (
-    <main className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}>
-      {/* Hero Banner */}
-      <div className="bg-surface-container-low rounded-3xl p-8 md:p-12 mb-12 ambient-shadow-sm border border-surface-variant relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none rounded-3xl z-0">
-          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-secondary-container/10 blur-[100px] rounded-full"></div>
-        </div>
-        <div className="z-10 relative max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full w-fit mb-6">
-            <span className="material-symbols-outlined text-sm">corporate_fare</span>
-            <span className="text-label-md font-bold">{t('تعرف علينا', 'About Us')}</span>
+    <main
+      ref={pageRef}
+      className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}
+    >
+      {/* Editorial Intro + Clean Brand Banner */}
+      <section className="bg-[var(--bg-surface)] rounded-3xl p-6 md:p-10 mb-12 border border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hero-fade-in-up delay-1">
+        <div className="lg:col-span-6">
+          <div className="inline-flex items-center gap-2 bg-[#DFE334] text-[#181D23] px-4 py-1.5 rounded-full w-fit mb-5">
+            <span className="material-symbols-outlined text-[16px]">corporate_fare</span>
+            <span className="text-xs font-bold">{t('من نحن', 'About Sync')}</span>
           </div>
-          <h1 className="text-headline-lg-mobile md:text-headline-xl text-primary mb-6 leading-tight">
-            {t('من نحن؟ قصة التزامن والأمان الرقمي.', 'Who Are We? The Story of Sync and Digital Security.')}
-          </h1>
-          <p className="text-body-lg text-on-surface-variant leading-relaxed mb-6">
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-xl text-[var(--text-primary)] mb-5 leading-tight font-bold">
             {t(
-              'سينك (Sync) هي شركة تقنية متخصصة تأسست لتلبي متطلبات التحول الرقمي المتسارع. نحن لا نقدم حلولاً برمجية جاهزة، بل نعمل كشريك استراتيجي وثيق يدرس تفاصيل عملك ويصمم لها بيئة رقمية متكاملة تضمن ترابط العمليات وحصانتها الأمنية.',
-              "Sync is a specialized technology company founded to meet the demands of rapid digital transformation. We don't offer off-the-shelf software solutions — we work as a close strategic partner that studies your business details and designs an integrated digital environment ensuring operational cohesion and security."
+              'فريق هندسي في طرابلس يربط الأنظمة بالشبكات دون تعقيد.',
+              'A Tripoli Engineering Team Connecting Software and Networks Without the Clutter.'
+            )}
+          </h1>
+          <p className="text-body-lg text-[var(--text-secondary)] leading-relaxed mb-4">
+            {t(
+              'تأسست سينك (Sync) لمساعدة الشركات النامية والصغيرة والمتوسطة في ليبيا على الانتقال من الملفات المبعثرة والحلول المنفصلة إلى بيئة رقمية موحدة ومحمية.',
+              'Sync was built to help growing businesses in Libya move away from scattered spreadsheets and disconnected vendors toward one dependable, self-owned digital environment.'
             )}
           </p>
-          <p className="text-body-md text-on-surface-variant opacity-85 leading-relaxed">
+          <p className="text-body-md text-[var(--text-secondary)] leading-relaxed">
             {t(
-              'نحن نؤمن بأن الأداء المؤسسي لا يرتفع إلا بانسجام البرمجيات مع آليات العمل الحقيقية واستقرار البنية الشبكية. لهذا نجمع بين خبرات تخصيص الأنظمة، هندسة الشبكات، واستشارات مواءمة الأعمال.',
-              "We believe that organizational performance only improves when software harmonizes with real workflows and network infrastructure remains stable. That's why we combine systems customization expertise, network engineering, and business alignment consulting."
+              'نجمع بين تخصيص أنظمة ERPNext مفتوحة المصدر، وهندسة شبكات Cisco وFortiGate، وتنظيم سير العمل اليومي — ليعمل فريقك على نظام يملكه بالكامل ويفهمه بسهولة.',
+              'We bring together open-source ERPNext customization, Cisco & FortiGate network engineering, and everyday workflow design—so your team runs on systems you fully own.'
             )}
           </p>
         </div>
-      </div>
+
+        <div className="lg:col-span-6">
+          <img
+            src={IMAGES.ogBanner}
+            alt={t(
+              'هوية سينك البصرية — أنظمة ERPNext وهندسة الشبكات والأمن الرقمي',
+              'Sync | سينك brand banner highlighting ERPNext, Networks, and Security'
+            )}
+            className="w-full h-64 sm:h-80 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+          />
+        </div>
+      </section>
 
       {/* Vision, Mission & Values */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         {[
-          { icon: 'visibility', titleAr: 'رؤيتنا', titleEn: 'Our Vision', textAr: 'أن نكون الشريك التقني الموثوق والريادي في منطقة الشرق الأوسط وشمال أفريقيا، لتمكين المؤسسات الكبيرة والمتوسطة من العمل بمرونة وأمان رقمي مطلق.', textEn: 'To be the trusted and pioneering technology partner in the MENA region, enabling large and medium enterprises to operate with flexibility and absolute digital security.' },
-          { icon: 'rocket_launch', titleAr: 'رسالتنا', titleEn: 'Our Mission', textAr: 'تبسيط التعقيد التقني وتوفير حلول متناسقة تدمج الأنظمة الإدارية الذكية (ERP) مع الشبكات المؤمنة، لمساعدة الشركات على اتخاذ قرارات دقيقة وتحقيق نمو مستدام.', textEn: 'Simplifying technical complexity and providing harmonized solutions that integrate smart management systems (ERP) with secured networks, helping companies make informed decisions and achieve sustainable growth.' },
-          { icon: 'handshake', titleAr: 'قيمنا', titleEn: 'Our Values', textAr: 'نلتزم بالشفافية الكاملة، والاتقان الهندسي المتفوق، والتطوير المستمر الذي يضمن وضع مصالح شركائنا وأمن بياناتهم في قمة أولوياتنا.', textEn: "We are committed to complete transparency, superior engineering excellence, and continuous development that ensures our partners' interests and data security remain our top priority." },
-        ].map((item) => (
-          <div key={item.icon} className="bg-surface p-8 rounded-3xl border border-outline-variant/20 ambient-shadow-sm flex flex-col gap-4">
-            <div className="w-12 h-12 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center">
+          {
+            icon: 'visibility',
+            titleAr: 'رؤيتنا',
+            titleEn: 'Our Vision',
+            textAr:
+              'أن تمتلك كل شركة طموحة في ليبيا بنية رقمية واضحة ومستقلة، تجمع بين كفاءة البرمجيات المفتوحة وأمان الشبكات الاحترافية.',
+            textEn:
+              'To help ambitious businesses across Libya run on clear, independent digital infrastructure that pairs open-source software freedom with solid network security.',
+          },
+          {
+            icon: 'rocket_launch',
+            titleAr: 'رسالتنا',
+            titleEn: 'Our Mission',
+            textAr:
+              'إزالة التعقيد التقني عبر بناء أنظمة ERPNext مخصصة وشبكات مستقرة تمنح الإدارة رؤية دقيقة وتخفف العبء اليدوي عن الفريق.',
+            textEn:
+              'Removing technical friction by tailoring ERPNext systems and reliable office networks that give owners clarity and save teams hours every week.',
+          },
+          {
+            icon: 'handshake',
+            titleAr: 'قيمنا',
+            titleEn: 'Our Values',
+            textAr:
+              'الوضوح في التواصل، والملكية الكاملة لبيانات العميل دون قيود اشتراكات، والالتزام بالدعم المحلي السريع.',
+            textEn:
+              'Plain-spoken honesty, 100% client data ownership with zero vendor lock-in, and responsive engineering support right here in Tripoli.',
+          },
+        ].map((item, idx) => (
+          <div
+            key={item.icon}
+            style={{ '--stagger': idx }}
+            className="reveal-item architect-card bg-[var(--bg-surface)] p-7 rounded-3xl flex flex-col gap-4"
+          >
+            <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center">
               <span className="material-symbols-outlined text-2xl">{item.icon}</span>
             </div>
-            <h2 className="text-headline-md text-primary font-bold">{t(item.titleAr, item.titleEn)}</h2>
-            <p className="text-body-md text-on-surface-variant leading-relaxed">{t(item.textAr, item.textEn)}</p>
+            <h2 className="font-headline text-headline-md text-[var(--text-primary)] font-bold">
+              {t(item.titleAr, item.titleEn)}
+            </h2>
+            <p className="text-body-md text-[var(--text-secondary)] leading-relaxed">
+              {t(item.textAr, item.textEn)}
+            </p>
           </div>
         ))}
-      </div>
+      </section>
 
-      {/* Why Sync Section */}
-      <div className="bg-surface-container-low rounded-3xl p-8 md:p-12 border border-surface-variant relative overflow-hidden mb-12">
-        <h2 className="text-headline-lg text-primary mb-8 font-bold">{t('لماذا شريكك الاستراتيجي هو "سينك"؟', 'Why Sync is Your Strategic Partner?')}</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="flex flex-col gap-6">
-            {[
-              { num: 1, titleAr: 'تكامل هندسي وخبرة شاملة', titleEn: 'Engineering Integration & Comprehensive Expertise', textAr: 'لا نعمل في جزر منعزلة؛ مهندسونا يملكون خلفيات قوية في البرمجة وتخطيط موارد المؤسسات وإدارة البنى التحتية الأمنية، مما يمنحنا رؤية شاملة للمشاكل وحلولاً أكثر ذكاءً.', textEn: "We don't work in silos — our engineers have strong backgrounds in programming, enterprise resource planning, and security infrastructure management, giving us a comprehensive view of problems and smarter solutions." },
-              { num: 2, titleAr: 'حلول مخصصة، لا قوالب جامدة', titleEn: 'Custom Solutions, Not Rigid Templates', textAr: 'نحن ندرس دورتك المستندية، وسلوك الموظفين، ومتطلبات الأمان الخاصة بقطاعك بدقة، لنبني نظاماً يتوافق معك تماماً ولا يجبرك على تغيير طريقة نجاحك المفضلة.', textEn: "We carefully study your document cycle, employee behavior, and sector-specific security requirements to build a system that fits you perfectly without forcing you to change your preferred way of success." },
-              { num: 3, titleAr: 'شراكة ممتدة ودعم مستدام', titleEn: 'Extended Partnership & Sustainable Support', textAr: 'نعتبر نجاحك هو نجاحنا. لا تنتهي علاقتنا بك بمجرد إطلاق النظام أو إعداد الشبكة، بل نستمر في تقديم الدعم والمراقبة للتكيف مع نمو أعمالك ومواجهة التحديات المستقبلية.', textEn: "Your success is our success. Our relationship doesn't end after system launch or network setup — we continue providing support and monitoring to adapt to your business growth and face future challenges." },
-            ].map((item) => (
-              <div key={item.num} className="flex gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-primary text-on-primary rounded-xl flex items-center justify-center font-bold">{item.num}</div>
-                <div>
-                  <h3 className="text-headline-md text-primary mb-2 font-semibold">{t(item.titleAr, item.titleEn)}</h3>
-                  <p className="text-body-md text-on-surface-variant leading-relaxed">{t(item.textAr, item.textEn)}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="relative min-h-[300px] rounded-2xl overflow-hidden border border-outline-variant/30">
-            <img alt="Team analyzing data" className="w-full h-full object-cover" src={IMAGES.hero} />
-          </div>
+      {/* Why Sync Section (Clean layout without oversized logo) */}
+      <section
+        style={{ '--stagger': 1 }}
+        className="reveal-item bg-[var(--bg-surface)] rounded-3xl p-6 md:p-10 border border-[var(--border-subtle)] mb-12"
+      >
+        <h2 className="font-headline text-headline-lg text-[var(--text-primary)] mb-8 font-bold">
+          {t('لماذا يختار أصحاب الأعمال العمل مع سينك؟', 'Why Growing Teams Choose Sync')}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              num: '01',
+              titleAr: 'مسؤولية واحدة للنظام والشبكة',
+              titleEn: 'One Team for Software & Network',
+              textAr:
+                'بدل توزيع المشاكل بين مبرمج ومهندس شبكات، يتولى فريقنا المنظومة كاملة من الخادم والـ Docker حتى الجدار الناري.',
+              textEn:
+                'No finger-pointing between software and IT vendors—our engineers own the stack from Frappe and MariaDB down to Cisco and FortiGate.',
+            },
+            {
+              num: '02',
+              titleAr: 'تفصيل على مقاس عملك',
+              titleEn: 'Built Around Your Workflow',
+              textAr:
+                'ندرس دورتك المستندية الحالية ونبني حقول وتقارير ERPNext التي يحتاجها فريقك فعلًا دون حشو أو تعقيد.',
+              textEn:
+                'We map your real invoices, approvals, and stock movement so the system matches how your business runs instead of forcing rigid templates.',
+            },
+            {
+              num: '03',
+              titleAr: 'تواجد محلي ودعم مستمر',
+              titleEn: 'Local Tripoli Presence',
+              textAr:
+                'نعمل من طرابلس طوال أيام الأسبوع (الأحد – الخميس) لتقديم التدريب الميداني، والصيانة، والنسخ الاحتياطي المضمون.',
+              textEn:
+                'Based in Tripoli (Sun–Thu, 9:00 AM – 5:00 PM) for on-site setup, hands-on staff training, and dependable ongoing care.',
+            },
+          ].map((item) => (
+            <div
+              key={item.num}
+              className="bg-[var(--bg-primary)] rounded-2xl p-6 border border-[var(--border-subtle)] flex flex-col gap-3"
+            >
+              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#DFE334] text-[#181D23] w-fit">
+                {item.num}
+              </span>
+              <h3 className="font-headline text-lg text-[var(--text-primary)] font-bold">
+                {t(item.titleAr, item.titleEn)}
+              </h3>
+              <p className="text-body-md text-[var(--text-secondary)] leading-relaxed">
+                {t(item.textAr, item.textEn)}
+              </p>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Consultation Banner */}
       <ConsultationBanner
-        titleAr="تعرف على ما يمكننا تحقيقه معًا"
-        titleEn="Discover What We Can Achieve Together"
-        textAr="تواصل مع أحد مستشارينا لبدء استشارتك المجانية ومناقشة تفاصيل مشروعك."
-        textEn="Connect with one of our consultants to start your free consultation and discuss your project details."
-        ctaAr="اطلب استشارة الآن"
-        ctaEn="Request Consultation Now"
+        titleAr="لنتحدث عن احتياجات شركتك"
+        titleEn="Let's Talk About Your Business Setup"
+        textAr="احجز جلسة مجانية لمناقشة نظام ERPNext أو تطوير شبكتك الحالية مع فريقنا في طرابلس."
+        textEn="Book a free session to discuss ERPNext customization or network upgrades with our Tripoli team."
+        ctaAr="احجز استشارة مجانية"
+        ctaEn="Book Free Consultation"
       />
     </main>
   );

@@ -1,142 +1,344 @@
+import { useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import ConsultationBanner from '../components/ConsultationBanner';
+import useScrollReveal from '../hooks/useScrollReveal';
 import IMAGES from '../data/images';
 
 export default function CapabilitiesPage() {
-  const { t, alignClass } = useLanguage();
+  const { lang, t, alignClass } = useLanguage();
+  const pageRef = useRef(null);
+
+  useScrollReveal(pageRef, [lang]);
+
+  const pillars = [
+    {
+      icon: 'sync_alt',
+      num: '01',
+      titleAr: 'التكامل والترابط',
+      titleEn: 'Integration & Connectivity',
+      textAr:
+        'الأنظمة المنعزلة تهدر الوقت وتسبب الأخطاء. نربط المبيعات والمخزون والمحاسبة والفروع في تدفق بيانات موحد وسهل المتابعة.',
+      textEn:
+        'Disconnected spreadsheets create errors and delays. We connect sales, inventory, accounting, and branch operations in one unified flow.',
+    },
+    {
+      icon: 'security_key',
+      num: '02',
+      titleAr: 'الحماية والأمن السيبراني',
+      titleEn: 'Cybersecurity & Protection',
+      textAr:
+        'الأمان ليس إضافة لاحقة، بل أساس في كل شبكة وخادم. نحمي قواعد بياناتك بجدران حماية FortiGate وصلاحيات وصول دقيقة.',
+      textEn:
+        'Security is built in from day one. We protect your databases and office networks with FortiGate firewalls, isolated VLANs, and strict access controls.',
+    },
+    {
+      icon: 'speed',
+      num: '03',
+      titleAr: 'تحسين ومواءمة الأداء',
+      titleEn: 'Workflow Alignment',
+      textAr:
+        'التقنية يجب أن تخدم طريقة عملك لا أن تعقّدها. نصمّم خطوات واضحة تقلل الإدخال اليدوي وتوفر وقت الموظفين يوميًا.',
+      textEn:
+        'Software should fit your team, not slow them down. We simplify approvals and replace repetitive manual entry with clear daily routines.',
+    },
+    {
+      icon: 'update',
+      num: '04',
+      titleAr: 'الاستدامة والدعم المستمر',
+      titleEn: 'Sustainability & Local Care',
+      textAr:
+        'مع توسّع شركتك نبقى معك لتحديث النظام وتوسيع الشبكة، مع نسخ احتياطية منتظمة ودعم فني سريع من فريقنا في طرابلس.',
+      textEn:
+        'As your business grows, we stay alongside you with automated backups, system upgrades, and responsive local support from our Tripoli team.',
+    },
+  ];
 
   return (
-    <main className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}>
+    <main
+      ref={pageRef}
+      className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}
+    >
       {/* Hero Header */}
-      <div className="text-center mb-16">
-        <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full w-fit mb-6 mx-auto">
-          <span className="material-symbols-outlined text-sm">settings_suggest</span>
-          <span className="text-label-md font-bold">{t('حلولنا الاستراتيجية', 'Our Capabilities')}</span>
+      <div className="text-center mb-14 hero-fade-in-up delay-1">
+        <div className="inline-flex items-center gap-2 bg-[#DFE334] text-[#181D23] px-4 py-1.5 rounded-full w-fit mb-5 mx-auto">
+          <span className="material-symbols-outlined text-[16px]">settings_suggest</span>
+          <span className="text-xs font-bold">{t('الحلول والقدرات', 'Solutions & Capabilities')}</span>
         </div>
-        <h1 className="text-headline-lg-mobile md:text-headline-xl text-primary mb-4 font-bold">{t('قدرات رقمية شاملة تحت سقف واحد', 'Comprehensive Digital Capabilities Under One Roof')}</h1>
-        <p className="text-body-md text-on-surface-variant max-w-2xl mx-auto">{t('نساعد مؤسستك على الانتقال إلى نموذج عمل رقمي متكامل، آمن، ومبني على أسس هندسية متينة.', 'We help your organization transition to an integrated, secure digital business model built on solid engineering foundations.')}</p>
+        <h1 className="font-headline text-headline-lg-mobile md:text-headline-xl text-[var(--text-primary)] mb-4 font-bold">
+          {t('الأنظمة والشبكات تحت سقف واحد', 'Software & Networks Under One Roof')}
+        </h1>
+        <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+          {t(
+            'نصمّم وننّفذ منظومة عمل واضحة تجمع بين مرونة ERPNext وأمان البنية الشبكية وتنظيم الإجراءات اليومية.',
+            'We design and implement practical ecosystems combining open-source ERPNext flexibility, dependable Cisco & FortiGate security, and clear workflows.'
+          )}
+        </p>
       </div>
 
-      {/* Capability 1: ERPNext */}
-      <section className="bg-surface rounded-3xl p-8 md:p-12 border border-outline-variant/20 ambient-shadow-sm flex flex-col lg:flex-row items-center gap-12 mb-12 relative overflow-hidden">
-        <div className="flex-1 lg:order-1">
-          <div className="w-14 h-14 bg-primary text-on-primary rounded-2xl flex items-center justify-center mb-6">
+      {/* Solution 1: ERPNext */}
+      <section
+        style={{ '--stagger': 0 }}
+        className="reveal-item architect-card bg-[var(--bg-surface)] rounded-3xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 mb-8"
+      >
+        <div className="lg:col-span-6">
+          <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center mb-5">
             <span className="material-symbols-outlined text-2xl">account_tree</span>
           </div>
-          <h2 className="text-headline-lg-mobile md:text-headline-lg text-primary mb-4 font-bold">{t('تخصيص وتطوير نظام ERPNext', 'ERPNext Customization & Development')}</h2>
-          <p className="text-body-lg text-on-surface-variant mb-6 leading-relaxed">
-            {t('نظام ERPNext هو واحد من أقوى الأنظمة مفتوحة المصدر لإدارة الموارد. في سينك، نتجاوز مجرد التنصيب التقليدي؛ نقوم بإعادة بناء النظام ليناسب دورتك المستندية الدقيقة.', 'ERPNext is one of the most powerful open-source resource management systems. At Sync, we go beyond traditional installation — we rebuild the system to match your precise document workflows.')}
+          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--text-primary)] mb-4 font-bold">
+            {t('تخصيص وتطوير نظام ERPNext', 'ERPNext Customization & Deployment')}
+          </h2>
+          <p className="text-body-md text-[var(--text-secondary)] mb-6 leading-relaxed">
+            {t(
+              'نعدّل نظام ERPNext مفتوح المصدر ليتطابق مع دورتك المستندية الفعلية — بدون اشتراكات شهرية لكل مستخدم ومع ملكية كاملة لقاعدة بياناتك.',
+              'We customize open-source ERPNext around your exact business documents and rules—with zero per-user license fees and full ownership of your database.'
+            )}
           </p>
-          <div className="space-y-4 mb-8">
+          <div className="space-y-4 mb-6">
             {[
-              { titleAr: 'إدارة المالية والمحاسبة الذكية', titleEn: 'Smart Finance & Accounting Management', textAr: 'تخصيص الفواتير، القيود اليومية، وإصدار التقارير المالية المتوافقة مع القوانين المحلية.', textEn: 'Customizing invoices, journal entries, and generating financial reports compliant with local regulations.' },
-              { titleAr: 'المستودعات وسلاسل الإمداد', titleEn: 'Warehousing & Supply Chains', textAr: 'تتبع المخزون اللحظي، التنبيه بنقاط إعادة الطلب، وتسهيل عمليات الشراء والتوريد.', textEn: 'Real-time inventory tracking, reorder point alerts, and streamlined procurement and supply operations.' },
-              { titleAr: 'الموارد البشرية وكشوف المرتبات', titleEn: 'HR & Payroll', textAr: 'أتمتة الحضور والانصراف، الهياكل التنظيمية، وحساب الرواتب والبدلات.', textEn: 'Automating attendance tracking, organizational structures, and salary & allowance calculations.' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary mt-1">check_circle</span>
+              {
+                titleAr: 'المالية والمحاسبة',
+                titleEn: 'Finance & Accounting',
+                textAr: 'فواتير، قيود يومية، وتقارير مالية واضحة ومتابعة مستحقات العملاء والموردين.',
+                textEn: 'Clear invoicing, automated journal entries, and real-time receivables and payables tracking.',
+              },
+              {
+                titleAr: 'المستودعات والمشتريات',
+                titleEn: 'Inventory & Procurement',
+                textAr: 'متابعة لحظية للكميات ونقاط إعادة الطلب وربط أوامر الشراء بالاستلام.',
+                textEn: 'Live stock levels across warehouses, reorder alerts, and linked purchase-to-receipt tracking.',
+              },
+              {
+                titleAr: 'الموارد البشرية والرواتب',
+                titleEn: 'HR & Payroll',
+                textAr: 'تنظيم الحضور والإجازات وكشوف المرتبات والبدلات في ملف موظف واحد.',
+                textEn: 'Attendance, leave tracking, and monthly payroll calculations managed in one place.',
+              },
+            ].map((item) => (
+              <div key={item.titleEn} className="flex items-start gap-3">
+                <span className="material-symbols-outlined text-[var(--text-primary)] bg-[#DFE334] rounded-full p-0.5 text-[18px] mt-0.5 shrink-0">
+                  check
+                </span>
                 <div>
-                  <h4 className="text-base text-primary font-bold">{t(item.titleAr, item.titleEn)}</h4>
-                  <p className="text-body-md text-on-surface-variant">{t(item.textAr, item.textEn)}</p>
+                  <h3 className="text-base text-[var(--text-primary)] font-bold">{t(item.titleAr, item.titleEn)}</h3>
+                  <p className="text-sm text-[var(--text-secondary)]">{t(item.textAr, item.textEn)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
-            {['Python / Frappe', 'MariaDB', 'REST API Integrations'].map((tech) => (
-              <span key={tech} className="px-4 py-2 bg-surface-container-high rounded-lg text-label-md text-primary font-mono border border-outline-variant/30">{tech}</span>
+          <div className="flex flex-wrap gap-2.5">
+            {['Python / Frappe', 'MariaDB', 'Docker', 'REST API'].map((tech) => (
+              <span
+                key={tech}
+                className="px-3.5 py-1.5 bg-[var(--bg-primary)] rounded-lg text-xs text-[var(--text-primary)] font-mono border border-[var(--border-subtle)]"
+              >
+                {tech}
+              </span>
             ))}
           </div>
         </div>
-        <div className="flex-1 w-full lg:order-2 h-80 md:h-[400px] rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/30 relative">
-          <img alt="ERPNext System Mockup" className="w-full h-full object-cover" src={IMAGES.erpnextMockup} />
+        <div className="lg:col-span-6 w-full">
+          <img
+            alt={t('شاشات نظام ERPNext المخصص من سينك', 'Customized ERPNext screens across desktop and mobile')}
+            className="w-full h-72 md:h-96 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+            src={IMAGES.erpnextMockup}
+          />
         </div>
       </section>
 
-      {/* Capability 2: Networks & Security */}
-      <section className="bg-inverse-surface text-inverse-on-surface rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-center gap-12 mb-12 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary-fixed-dim/5 rounded-br-full -z-0"></div>
-        <div className="flex-1 z-10">
-          <div className="w-14 h-14 bg-surface-tint text-on-primary rounded-2xl flex items-center justify-center mb-6">
+      {/* Solution 2: Networks & Security */}
+      <section
+        style={{ '--stagger': 1 }}
+        className="reveal-item architect-card bg-[var(--bg-dark-card)] text-[var(--text-on-dark-card)] rounded-3xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 mb-8"
+      >
+        <div className="lg:col-span-6">
+          <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center mb-5">
             <span className="material-symbols-outlined text-2xl">shield</span>
           </div>
-          <h2 className="text-headline-lg-mobile md:text-headline-lg text-on-primary mb-4 font-bold">{t('هندسة الشبكات والحلول الأمنية', 'Network Engineering & Security Solutions')}</h2>
-          <p className="text-body-lg text-primary-fixed-dim mb-6 leading-relaxed">
-            {t('الاتصال المستقر هو عصب الشركات. نعمل في سينك على تصميم بنى تحتية شبكية عالية الأداء، وحمايتها بجدران نارية متطورة من كبرى الشركات العالمية.', 'Stable connectivity is the backbone of enterprises. At Sync, we design high-performance network infrastructure and protect it with advanced firewalls from leading global vendors.')}
+          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--text-on-dark-card)] mb-4 font-bold">
+            {t('هندسة الشبكات والحلول الأمنية', 'Network Engineering & Security')}
+          </h2>
+          <p className="text-body-md text-[var(--text-on-dark-card-secondary)] mb-6 leading-relaxed">
+            {t(
+              'أي نظام إداري يحتاج شبكة مستقرة وآمنة ليعمل بثبات. نجهّز شبكات المكاتب والفروع بمعدات Cisco وجدران حماية FortiGate.',
+              'Great business software needs a dependable, secure network underneath it. We design resilient office and multi-site networks using Cisco and FortiGate.'
+            )}
           </p>
-          <div className="space-y-4 mb-8">
+          <div className="space-y-4 mb-6">
             {[
-              { titleAr: 'جدران الحماية (Fortigate Enterprise)', titleEn: 'Firewalls (Fortigate Enterprise)', textAr: 'تصميم سياسات أمان صارمة لحظر التهديدات الخارجية والتحكم بحزم البيانات الواردة والصادرة.', textEn: 'Designing strict security policies to block external threats and control incoming and outgoing data packets.' },
-              { titleAr: 'أجهزة الشبكات (Cisco Switches & Routers)', titleEn: 'Network Equipment (Cisco Switches & Routers)', textAr: 'بناء شبكات داخلية معزولة (VLANs)، وموازنة الأحمال لضمان سرعة نقل البيانات محليًا.', textEn: 'Building isolated internal networks (VLANs) and load balancing to ensure fast local data transfer.' },
-              { titleAr: 'الاتصال الآمن عن بعد (IPsec / SSL VPN)', titleEn: 'Secure Remote Access (IPsec / SSL VPN)', textAr: 'تمكين الموظفين والفروع الخارجية من الوصول المشفر والآمن لبيانات وأنظمة الشركة الداخلية.', textEn: 'Enabling employees and external branches to securely and encryptedly access internal company data and systems.' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary-fixed-dim mt-1">check_circle</span>
+              {
+                titleAr: 'جدران الحماية FortiGate',
+                titleEn: 'FortiGate Firewalls',
+                textAr: 'حماية محيط الشبكة وتصفية حركة البيانات وحظر التهديدات الخارجية.',
+                textEn: 'Perimeter threat protection, traffic inspection, and policy control across your office network.',
+              },
+              {
+                titleAr: 'شبكات ومبدلات Cisco',
+                titleEn: 'Cisco Switching & VLANs',
+                textAr: 'عزل شبكات الأقسام والضيوف وموازنة خطوط الإنترنت لضمان عدم انقطاع العمل.',
+                textEn: 'Segmented VLANs for staff and guests plus dual-WAN failover so operations stay online.',
+              },
+              {
+                titleAr: 'الربط الآمن عن بُعد (VPN)',
+                titleEn: 'Encrypted Site & Remote VPN',
+                textAr: 'اتصال آمن ومشفر بين الفروع والموظفين وخادم النظام الداخلي.',
+                textEn: 'IPsec and SSL VPN tunnels connecting branch offices and remote staff safely to internal systems.',
+              },
+            ].map((item) => (
+              <div key={item.titleEn} className="flex items-start gap-3">
+                <span className="material-symbols-outlined bg-[#DFE334] text-[#181D23] rounded-full p-0.5 text-[18px] mt-0.5 shrink-0">
+                  check
+                </span>
                 <div>
-                  <h4 className="text-base text-on-primary font-bold">{t(item.titleAr, item.titleEn)}</h4>
-                  <p className="text-body-md text-primary-fixed-dim">{t(item.textAr, item.textEn)}</p>
+                  <h3 className="text-base text-[var(--text-on-dark-card)] font-bold">{t(item.titleAr, item.titleEn)}</h3>
+                  <p className="text-sm text-[var(--text-on-dark-card-secondary)]">{t(item.textAr, item.textEn)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
-            {['Cisco Enterprise', 'FortiOS Firewall', 'Vulnerability Audit'].map((tech) => (
-              <span key={tech} className="px-4 py-2 bg-surface-tint/30 text-primary-fixed-dim rounded-lg text-label-md font-mono border border-surface-tint/50">{tech}</span>
+          <div className="flex flex-wrap gap-2.5">
+            {['Cisco Switching', 'FortiOS Firewall', 'IPsec / SSL VPN'].map((tech) => (
+              <span
+                key={tech}
+                className="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-[#DFE334] text-[#181D23] font-medium"
+              >
+                {tech}
+              </span>
             ))}
           </div>
         </div>
-        <div className="flex-1 w-full h-80 md:h-[400px] rounded-2xl overflow-hidden bg-black/20 border border-surface-tint/50 z-10">
-          <img alt="Data Center Firewall" className="w-full h-full object-cover" src={IMAGES.networkFirewall} />
+        <div className="lg:col-span-6 w-full">
+          <img
+            alt={t('معدات شبكة منظمة وكابلات محمية داخل خزانة الخوادم', 'Structured enterprise network switch and cabling enclosure')}
+            className="w-full h-72 md:h-96 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+            src={IMAGES.capabilityNetworkSecurity}
+          />
         </div>
       </section>
 
-      {/* Capability 3: Business Alignment */}
-      <section className="bg-surface rounded-3xl p-8 md:p-12 border border-outline-variant/20 ambient-shadow-sm flex flex-col lg:flex-row items-center gap-12 mb-12 relative overflow-hidden">
-        <div className="flex-1 lg:order-1">
-          <div className="w-14 h-14 bg-primary text-on-primary rounded-2xl flex items-center justify-center mb-6">
+      {/* Solution 3: Business Alignment & Workflow Digitization */}
+      <section
+        style={{ '--stagger': 2 }}
+        className="reveal-item architect-card bg-[var(--bg-surface)] rounded-3xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 mb-16"
+      >
+        <div className="lg:col-span-6">
+          <div className="w-12 h-12 bg-[var(--text-primary)] text-[var(--bg-primary)] rounded-2xl flex items-center justify-center mb-5">
             <span className="material-symbols-outlined text-2xl">architecture</span>
           </div>
-          <h2 className="text-headline-lg-mobile md:text-headline-lg text-primary mb-4 font-bold">{t('تسيير ومواءمة الأعمال', 'Business Alignment')}</h2>
-          <p className="text-body-lg text-on-surface-variant mb-6 leading-relaxed">
-            {t('التكنولوجيا دون تنظيم تفقد قيمتها. يساعدك استشاريو سينك على مراجعة طريقة سير العمل الورقية أو التقليدية، وإعادة رسم مساراتها لتستغل قوة المنظومة الرقمية بذكاء.', 'Technology without organization loses its value. Sync consultants help you review traditional or paper-based workflows and redesign them to leverage the power of digital ecosystems intelligently.')}
+          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--text-primary)] mb-4 font-bold">
+            {t('تسيير ومواءمة الأعمال ورقمنة سير العمل', 'Business Alignment & Workflow Digitization')}
+          </h2>
+          <p className="text-body-md text-[var(--text-secondary)] mb-6 leading-relaxed">
+            {t(
+              'نحوّل الإجراءات الورقية والمكالمات المتفرقة إلى مسار عمل رقمي واضح يربط الطلبات والاعتمادات والتقارير دون تعقيد.',
+              'We help growing teams replace scattered spreadsheets, paper forms, and WhatsApp follow-ups with clear digital steps everyone understands.'
+            )}
           </p>
-          <div className="space-y-4 mb-8">
+          <div className="space-y-4 mb-6">
             {[
-              { titleAr: 'هندسة العمليات والسياسات الإدارية', titleEn: 'Process Engineering & Administrative Policies', textAr: 'تبسيط الإجراءات المتكررة وتقليص عدد التوقيعات والاعتمادات اللازمة لتنفيذ المهام.', textEn: 'Simplifying repetitive procedures and reducing the number of signatures and approvals needed to execute tasks.' },
-              { titleAr: 'قياس مؤشرات الأداء (KPIs)', titleEn: 'Performance Indicators (KPIs)', textAr: 'تصميم لوحات تحكم (Dashboards) تفاعلية للإدارات العليا لقياس أداء المبيعات والإنتاجية لحظة بلحظة.', textEn: 'Designing interactive dashboards for senior management to measure sales and productivity performance in real-time.' },
-              { titleAr: 'إدارة التغيير وتدريب الكوادر', titleEn: 'Change Management & Staff Training', textAr: 'مرافقة موظفيك في مرحلة الانتقال لضمان تقبلهم للنظام الجديد وحل أي عقبات تشغيلية تواجههم.', textEn: 'Accompanying your employees during the transition to ensure they embrace the new system and resolve any operational obstacles.' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary mt-1">check_circle</span>
+              {
+                titleAr: 'رسم وتبسيط الإجراءات',
+                titleEn: 'Workflow Mapping & Simplification',
+                textAr: 'تقليص الخطوات المكررة وتحديد صلاحيات الاعتماد لكل قسم بوضوح.',
+                textEn: 'Removing duplicate manual steps and defining clean approval paths across departments.',
+              },
+              {
+                titleAr: 'لوحات متابعة وتقارير فورية',
+                titleEn: 'Practical Management Dashboards',
+                textAr: 'مؤشرات واضحة للمبيعات والمخزون والمصروفات دون الحاجة لتجميع ملفات إكسل أسبوعيًا.',
+                textEn: 'Live visibility into sales, stock, and cash flow without weekly spreadsheet compilation.',
+              },
+              {
+                titleAr: 'تدريب الفريق ومتابعة التبني',
+                titleEn: 'Hands-On Team Onboarding',
+                textAr: 'تدريب عملي للموظفين ومرافقتهم في الأسابيع الأولى لضمان سلاسة التشغيل.',
+                textEn: 'Practical Arabic & English onboarding sessions so your staff feel confident from week one.',
+              },
+            ].map((item) => (
+              <div key={item.titleEn} className="flex items-start gap-3">
+                <span className="material-symbols-outlined bg-[#DFE334] text-[#181D23] rounded-full p-0.5 text-[18px] mt-0.5 shrink-0">
+                  check
+                </span>
                 <div>
-                  <h4 className="text-base text-primary font-bold">{t(item.titleAr, item.titleEn)}</h4>
-                  <p className="text-body-md text-on-surface-variant">{t(item.textAr, item.textEn)}</p>
+                  <h3 className="text-base text-[var(--text-primary)] font-bold">{t(item.titleAr, item.titleEn)}</h3>
+                  <p className="text-sm text-[var(--text-secondary)]">{t(item.textAr, item.textEn)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
-            {['Process Audits', 'KPI Dashboards', 'Change Management'].map((tech) => (
-              <span key={tech} className="px-4 py-2 bg-surface-container-high rounded-lg text-label-md text-primary font-mono border border-outline-variant/30">{tech}</span>
+          <div className="flex flex-wrap gap-2.5">
+            {['Process Audits', 'KPI Dashboards', 'Team Training'].map((tech) => (
+              <span
+                key={tech}
+                className="px-3.5 py-1.5 bg-[var(--bg-primary)] rounded-lg text-xs text-[var(--text-primary)] font-mono border border-[var(--border-subtle)]"
+              >
+                {tech}
+              </span>
             ))}
           </div>
         </div>
-        <div className="flex-1 w-full lg:order-2 h-80 md:h-[400px] rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/30 flex items-center justify-center">
-          <img alt="Business consultation meeting" className="w-full h-full object-cover" src={IMAGES.hero} />
+        <div className="lg:col-span-6 w-full">
+          <img
+            alt={t('لوحي يعرض خريطة سير العمل الرقمي المتكاملة على مكتب عمل', 'Tablet displaying connected workflow nodes on a minimalist workspace desk')}
+            className="w-full h-72 md:h-96 object-cover rounded-2xl border border-[var(--border-subtle)] block"
+            src={IMAGES.capabilityWorkflowDesk}
+          />
         </div>
       </section>
 
-      {/* Consultation Banner */}
-      <div className="mt-12">
-        <ConsultationBanner
-          titleAr="هل أنت مستعد لمطابقة احتياجاتك مع قدراتنا؟"
-          titleEn="Ready to Match Your Needs with Our Capabilities?"
-          textAr="دعنا نناقش المشاكل الفنية أو التنظيمية التي تعاني منها مؤسستك لنقدم الحل المثالي."
-          textEn="Let us discuss the technical or organizational challenges your organization faces to provide the ideal solution."
-          ctaAr="احجز استشارتك التقنية"
-          ctaEn="Book Your Technical Consultation"
-        />
-      </div>
+      {/* Consolidated Section: Our 4 Strategic Pillars (#pillars) */}
+      <section id="pillars" className="scroll-mt-28 pt-8 border-t border-[var(--border-subtle)] mb-14">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] px-4 py-1.5 rounded-full w-fit mb-4 mx-auto">
+            <span className="material-symbols-outlined text-[16px]">filter_hdr</span>
+            <span className="text-xs font-bold">{t('الركائز الأربع', 'Four Strategic Pillars')}</span>
+          </div>
+          <h2 className="font-headline text-headline-lg text-[var(--text-primary)] mb-3 font-bold">
+            {t('المبادئ التي نبني عليها كل مشروع', 'The Four Pillars Behind Every Deployment')}
+          </h2>
+          <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+            {t(
+              'نجمع بين هذه الركائز الأربع لنمنح مؤسستك نظامًا مترابطًا وآمنًا وقابلًا للتوسع بثقة.',
+              'Every Sync engagement rests on four practical pillars so your software and network grow together reliably.'
+            )}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {pillars.map((pillar, idx) => (
+            <div
+              key={pillar.num}
+              style={{ '--stagger': idx }}
+              className="reveal-item architect-card bg-[var(--bg-surface)] p-7 rounded-3xl flex flex-col gap-5"
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-12 h-12 bg-[#DFE334] text-[#181D23] rounded-2xl flex items-center justify-center">
+                  <span className="material-symbols-outlined text-2xl">{pillar.icon}</span>
+                </div>
+                <span className="font-mono text-3xl font-bold text-[var(--text-secondary)] opacity-45">
+                  {pillar.num}
+                </span>
+              </div>
+              <div>
+                <h3 className="font-headline text-headline-md text-[var(--text-primary)] font-bold mb-2">
+                  {t(pillar.titleAr, pillar.titleEn)}
+                </h3>
+                <p className="text-body-md text-[var(--text-secondary)] leading-relaxed">
+                  {t(pillar.textAr, pillar.textEn)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ConsultationBanner
+        titleAr="هل تريد معرفة الأنسب لشركتك؟"
+        titleEn="Want to See Which Setup Fits Your Team Best?"
+        textAr="احجز استشارة مجانية لنراجع احتياجاتك في ERPNext والشبكات ونضع خطة واضحة."
+        textEn="Book a free consultation to review your ERPNext and network needs and outline a clear plan."
+        ctaAr="احجز استشارة مجانية"
+        ctaEn="Book Free Consultation"
+      />
     </main>
   );
 }

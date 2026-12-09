@@ -1,71 +1,144 @@
+import { useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import ConsultationBanner from '../components/ConsultationBanner';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function ProcessPage() {
-  const { t, alignClass } = useLanguage();
+  const { lang, t, alignClass } = useLanguage();
+  const pageRef = useRef(null);
+
+  useScrollReveal(pageRef, [lang]);
 
   const phases = [
     {
-      labelAr: 'المرحلة الأولى', labelEn: 'Phase 01', icon: 'analytics',
-      titleAr: 'التحليل الشامل والتقييم', titleEn: 'Comprehensive Analysis & Assessment',
-      textAr: 'نبدأ بلقاءات مكثفة مع مدراء الأقسام لدراسة الدورة المستندية الحالية. يقوم خبراؤنا بفحص الشبكة الداخلية والأجهزة المتصلة وتقييم ثغرات الحماية، وتقديم تقرير متكامل يشرح الثغرات التقنية وخطة المعالجة.',
-      textEn: "We begin with intensive meetings with department managers to study the current document workflow. Our experts examine the internal network, connected devices, and assess security vulnerabilities, delivering a comprehensive report explaining technical gaps and the remediation plan.",
-      highlight: false, side: 'right'
+      num: '01',
+      labelAr: 'المرحلة الأولى',
+      labelEn: 'Phase 01',
+      icon: 'analytics',
+      titleAr: 'التحليل الشامل والتقييم',
+      titleEn: 'Analysis & Assessment',
+      textAr:
+        'نجلس معك ومع مسؤولي الأقسام لفهم دورة العمل الحالية من الفواتير والمخزون والمشتريات، ونفحص الشبكة القائمة لتحديد نقاط الضعف وخطة التنفيذ الواضحة.',
+      textEn:
+        'We sit down with you and your team to trace how invoices, stock, and approvals currently move, while auditing your office network to deliver a clear rollout blueprint.',
+      highlight: false,
     },
     {
-      labelAr: 'المرحلة الثانية', labelEn: 'Phase 02', icon: 'settings_ethernet',
-      titleAr: 'التنفيذ المخصص والربط الفني', titleEn: 'Custom Implementation & Technical Integration',
-      textAr: 'نقوم بإعداد خوادمك محلياً أو سحابياً وتثبيت نظام ERPNext. يبرمج مطورونا الوحدات المخصصة وحقول البيانات المطلوبة، بالتزامن مع إعداد الشبكات وجدران الحماية للربط الآمن للموظفين والفروع وتأمين قواعد البيانات.',
-      textEn: 'We set up your servers locally or in the cloud and install ERPNext. Our developers program custom modules and required data fields, while simultaneously configuring networks and firewalls for secure employee and branch connectivity and database security.',
-      highlight: false, side: 'left'
+      num: '02',
+      labelAr: 'المرحلة الثانية',
+      labelEn: 'Phase 02',
+      icon: 'settings_ethernet',
+      titleAr: 'التنفيذ المخصص والربط الفني',
+      titleEn: 'Implementation & Integration',
+      textAr:
+        'ننّصب نظام ERPNext على خوادمك الخاصة أو السحابية عبر Docker، ونبرمج التخصيصات المطلوبة بالتوازي مع إعداد شبكات Cisco وجدران حماية FortiGate وتدريب الموظفين.',
+      textEn:
+        'We deploy ERPNext on your own server or private cloud via Docker, build custom fields and reports, configure Cisco & FortiGate security, and train your staff step by step.',
+      highlight: false,
     },
     {
-      labelAr: 'المرحلة الثالثة', labelEn: 'Phase 03', icon: 'support_agent',
-      titleAr: 'الدعم الفني المستدام', titleEn: 'Continuous Technical Support',
-      textAr: 'التحول الرقمي هو شراكة دائمة. نوفر دعماً فنياً لحل أي مشاكل تشغيلية، ومراقبة دورية لسلامة الشبكات وجدران الحماية، مع أخذ نسخ احتياطية مؤتمتة من قواعد البيانات لضمان عدم ضياع أي ملف أو فاتورة.',
-      textEn: 'Digital transformation is a permanent partnership. We provide technical support to resolve operational issues, periodic network and firewall health monitoring, with automated database backups to ensure no file or invoice is ever lost.',
-      highlight: true, side: 'right'
-    }
+      num: '03',
+      labelAr: 'المرحلة الثالثة',
+      labelEn: 'Phase 03',
+      icon: 'support_agent',
+      titleAr: 'الدعم الفني المستدام',
+      titleEn: 'Continuous Local Support',
+      textAr:
+        'لا تنتهي علاقتنا بالتشغيل؛ نوفر دعمًا فنيًا محليًا من طرابلس، ومراقبة دورية للشبكة وجدار الحماية، ونسخًا احتياطية مؤتمتة تضمن حفظ بياناتك دائمًا.',
+      textEn:
+        'Go-live is just the beginning. We provide ongoing support from Tripoli, routine firewall and network health checks, and automated backups so your data stays safe.',
+      highlight: true,
+    },
   ];
 
   return (
-    <main className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}>
+    <main
+      ref={pageRef}
+      className={`flex-grow pb-section-gap px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full pt-6 ${alignClass('text-right', 'text-left')}`}
+    >
       {/* Hero Header */}
-      <div className="text-center mb-16">
-        <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full w-fit mb-6 mx-auto">
-          <span className="material-symbols-outlined text-sm">route</span>
-          <span className="text-label-md font-bold">{t('منهجية العمل', 'Our Process')}</span>
+      <div className="text-center mb-14 hero-fade-in-up delay-1">
+        <div className="inline-flex items-center gap-2 bg-[#DFE334] text-[#181D23] px-4 py-1.5 rounded-full w-fit mb-5 mx-auto">
+          <span className="material-symbols-outlined text-[16px]">route</span>
+          <span className="text-xs font-bold">{t('آلية العمل', 'Our Process')}</span>
         </div>
-        <h1 className="text-headline-lg-mobile md:text-headline-xl text-primary mb-4 font-bold">{t('منهجية منظمة لضمان تحولك الرقمي', 'A Structured Methodology for Your Digital Transformation')}</h1>
-        <p className="text-body-md text-on-surface-variant max-w-2xl mx-auto">{t('نتبع أسلوباً هندسياً دقيقاً يبدأ بفهم واقع مؤسستك وينتهي بتأمين استمرارية نموها بأمان تام وسلاسة تشغيلية.', "We follow a precise engineering approach that begins with understanding your organization's reality and ends with securing its continuous growth with complete safety and operational fluency.")}</p>
+        <h1 className="font-headline text-headline-lg-mobile md:text-headline-xl text-[var(--text-primary)] mb-4 font-bold">
+          {t('منهجية واضحة للتحول من الجداول إلى التزامن', 'A Clear Path from Scattered Sheets to Sync')}
+        </h1>
+        <p className="text-body-md text-[var(--text-secondary)] max-w-2xl mx-auto">
+          {t(
+            'خطوات هندسية عملية تضمن انتقال فريقك إلى نظام واحد مستقر وآمن دون تعطيل أعمالك اليومية.',
+            'Three structured phases that move your team onto one stable, secure platform without disrupting daily operations.'
+          )}
+        </p>
       </div>
 
-      {/* Vertical Process Roadmap */}
-      <div className="max-w-4xl mx-auto flex flex-col gap-12 relative before:content-[''] before:absolute before:top-8 before:bottom-8 before:right-6 md:before:right-1/2 before:w-0.5 before:bg-outline-variant/30">
-        {phases.map((phase, i) => (
-          <div key={i} className="flex flex-col md:flex-row gap-8 relative items-start md:items-center">
-            <div className={`absolute right-3 md:right-1/2 md:translate-x-1/2 w-6 h-6 rounded-full z-10 ${phase.highlight ? 'bg-primary shadow-lg' : 'bg-surface border-4 border-primary'}`}></div>
-            <div className={`w-full md:w-[45%] mr-12 md:mr-0 ${phase.side === 'left' ? 'md:mr-auto' : 'md:ml-auto'} ${phase.highlight ? 'bg-primary text-on-primary ambient-shadow-md' : 'bg-surface border border-outline-variant/20 ambient-shadow-sm'} p-8 rounded-3xl flex flex-col gap-4`}>
-              <div className="flex items-center justify-between">
-                <span className={`px-3 py-1 rounded-full text-label-sm font-bold ${phase.highlight ? 'bg-on-primary/10 text-on-primary' : 'bg-secondary/10 text-secondary'}`}>{t(phase.labelAr, phase.labelEn)}</span>
-                <span className={`material-symbols-outlined text-2xl ${phase.highlight ? 'text-on-primary' : 'text-primary'}`}>{phase.icon}</span>
+      {/* Process Roadmap */}
+      <div className="max-w-4xl mx-auto flex flex-col gap-6 relative">
+        {phases.map((phase, idx) => (
+          <div
+            key={phase.num}
+            style={{ '--stagger': idx }}
+            className={`reveal-item p-7 md:p-9 rounded-3xl border flex flex-col md:flex-row gap-6 items-start ${
+              phase.highlight
+                ? 'bg-[var(--bg-dark-card)] text-[var(--text-on-dark-card)] border-[var(--border-subtle)]'
+                : 'architect-card bg-[var(--bg-surface)] text-[var(--text-primary)]'
+            }`}
+          >
+            <div className="flex items-center gap-3 shrink-0">
+              <div
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center font-mono font-bold text-base ${
+                  phase.highlight
+                    ? 'bg-[#DFE334] text-[#181D23]'
+                    : 'bg-[var(--bg-primary)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                }`}
+              >
+                {phase.num}
               </div>
-              <h2 className={`text-headline-md font-bold ${phase.highlight ? 'text-on-primary' : 'text-primary'}`}>{t(phase.titleAr, phase.titleEn)}</h2>
-              <p className={`text-body-md leading-relaxed ${phase.highlight ? 'opacity-90' : 'text-on-surface-variant'}`}>{t(phase.textAr, phase.textEn)}</p>
+              <div
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
+                  phase.highlight
+                    ? 'bg-[var(--bg-primary)]/10 text-[#DFE334]'
+                    : 'bg-[#DFE334] text-[#181D23]'
+                }`}
+              >
+                <span className="material-symbols-outlined text-2xl">{phase.icon}</span>
+              </div>
+            </div>
+
+            <div className="flex-1">
+              <span
+                className={`inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ${
+                  phase.highlight
+                    ? 'bg-[#DFE334] text-[#181D23]'
+                    : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] border border-[var(--border-subtle)]'
+                }`}
+              >
+                {t(phase.labelAr, phase.labelEn)}
+              </span>
+              <h2 className="font-headline text-headline-md font-bold mb-2">
+                {t(phase.titleAr, phase.titleEn)}
+              </h2>
+              <p
+                className={`text-body-md leading-relaxed ${
+                  phase.highlight ? 'text-[var(--text-on-dark-card-secondary)]' : 'text-[var(--text-secondary)]'
+                }`}
+              >
+                {t(phase.textAr, phase.textEn)}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Consultation Banner */}
-      <div className="mt-16">
+      <div className="mt-14">
         <ConsultationBanner
           titleAr="لنفهم واقعك ونبدأ المرحلة الأولى اليوم"
-          titleEn="Let's Understand Your Reality and Start Phase One Today"
-          textAr="احجز جلسة استشارية أولى لمراجعة آليات عمل شركتك مع استشاريينا."
-          textEn="Book an initial consultation session to review your company's workflows with our consultants."
-          ctaAr="ابدأ التحليل والتقييم"
-          ctaEn="Start Assessment"
+          titleEn="Let's Review Your Current Setup and Start Phase 01"
+          textAr="احجز جلسة استشارية مجانية لمراجعة سير العمل في شركتك واقتراح أنسب نقطة انطلاق."
+          textEn="Book a free consultation to walk through your workflows and map out the right starting point."
+          ctaAr="احجز استشارة مجانية"
+          ctaEn="Book Free Consultation"
         />
       </div>
     </main>
